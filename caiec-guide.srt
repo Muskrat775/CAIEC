@@ -1,0 +1,219 @@
+1
+00:00:00,500 --> 00:00:06,302
+Welcome to CAIEC, the Custom AI Energy Card for Home Assistant.
+
+2
+00:00:06,752 --> 00:00:10,427
+It shows where your power comes from and where it goes, live.
+
+3
+00:00:10,877 --> 00:00:15,344
+This guide covers installing it, building your first card, and the main features.
+
+4
+00:00:16,633 --> 00:00:22,729
+Your card can be as basic as four items: solar panels, an inverter, batteries and a house.
+
+5
+00:00:23,179 --> 00:00:26,599
+Later, add as much as you like, until it shows your whole home.
+
+6
+00:00:27,049 --> 00:00:32,216
+It can even map your wiring, with breakers, fuses and a shunt. It is all the same card.
+
+7
+00:00:33,500 --> 00:00:41,555
+Step one. Download the file named caiec-card.js to your computer.
+
+8
+00:00:42,005 --> 00:00:44,760
+You do not need to open it, and please do not rename it.
+
+9
+00:00:46,067 --> 00:00:53,412
+Step two. In Home Assistant, go to Settings, Apps, Install app. Install File editor and start it.
+
+10
+00:00:53,862 --> 00:01:00,388
+Open File editor. In your configuration folder, create a folder named www.
+
+11
+00:01:00,838 --> 00:01:03,794
+Open that folder and upload the card file into it.
+
+12
+00:01:04,244 --> 00:01:07,297
+If the folder is brand new, restart Home Assistant.
+
+13
+00:01:08,600 --> 00:01:14,626
+Step three. Go to Settings, then Dashboards. Open the three dots menu and choose Resources.
+
+14
+00:01:15,076 --> 00:01:24,860
+Add a resource. The address is /local/caiec-card.js, and the type is JavaScript module.
+
+15
+00:01:25,310 --> 00:01:26,588
+Then refresh your browser.
+
+16
+00:01:27,900 --> 00:01:33,185
+Step four. Create a new dashboard from scratch, open it, and choose the pencil to edit.
+
+17
+00:01:33,635 --> 00:01:39,769
+Add a card, choose By card type, and search for CAIEC.
+
+18
+00:01:40,219 --> 00:01:43,936
+Your new card starts with the four basic items, ready for your sensors.
+
+19
+00:01:45,233 --> 00:01:48,411
+Click an item in the editor, then choose its power sensor.
+
+20
+00:01:48,861 --> 00:01:53,261
+For batteries and the grid, a positive number means power is leaving that item.
+
+21
+00:01:53,711 --> 00:01:57,351
+If an arrow points the wrong way, tick Reverse sensor direction.
+
+22
+00:01:58,667 --> 00:02:02,264
+Drag items to move them. Use the handles to resize them.
+
+23
+00:02:02,714 --> 00:02:08,150
+Click a line to reshape it. Yellow squares move its ends, and blue bars slide each part.
+
+24
+00:02:08,600 --> 00:02:12,321
+Every item also has sliders for exact position and size.
+
+25
+00:02:13,633 --> 00:02:21,146
+Producers make power, like solar, wind and a generator. Consumers use it, like a house, a pool pump or a fridge.
+
+26
+00:02:21,596 --> 00:02:23,148
+Batteries and the grid do both.
+
+27
+00:02:23,598 --> 00:02:28,984
+Pass-through parts, like an inverter or a fuse, sit in a line and need no sensor.
+
+28
+00:02:30,300 --> 00:02:33,548
+Every item has a type, a sub-type, and a picture.
+
+29
+00:02:33,998 --> 00:02:39,740
+The sub-type list only shows what fits the type. Then pick from the artwork for it, or your own image.
+
+30
+00:02:40,190 --> 00:02:47,193
+There are over two hundred pictures, from batteries and inverters to pools, saunas, shop tools and kitchens.
+
+31
+00:02:48,500 --> 00:02:52,634
+One solar block can show up to four arrays, each with its own sensor.
+
+32
+00:02:53,084 --> 00:02:56,988
+A stack can hold up to sixteen batteries. Click it to see each one.
+
+33
+00:02:58,300 --> 00:03:02,683
+Add extra readings to any item, such as voltage, current or temperature.
+
+34
+00:03:03,133 --> 00:03:08,278
+No sensor for something? Calculate it. Power divided by voltage gives you amps.
+
+35
+00:03:09,567 --> 00:03:14,891
+Choose how power moves: electrons, comets, chevrons, lightning and more.
+
+36
+00:03:15,341 --> 00:03:18,732
+Set the size, density and color of the moving items.
+
+37
+00:03:19,182 --> 00:03:22,723
+Glowing rings change color as power flows in or out.
+
+38
+00:03:24,033 --> 00:03:29,425
+The price item handles rates that change through the day, plus fees, taxes and net metering.
+
+39
+00:03:29,875 --> 00:03:32,728
+Click it to see your estimated bill, line by line.
+
+40
+00:03:34,033 --> 00:03:37,221
+Add buttons and switches that run your scripts and automations.
+
+41
+00:03:37,671 --> 00:03:43,291
+Any item can react to a click, a hold or a release, and can ask you to confirm first.
+
+42
+00:03:43,741 --> 00:03:48,947
+LEDs change color with conditions, such as flashing red when the battery is low.
+
+43
+00:03:50,233 --> 00:03:54,567
+Click an item, like the workshop, and a sub-card opens over the whole card.
+
+44
+00:03:55,017 --> 00:03:57,824
+It shows what is inside, and where that power goes.
+
+45
+00:03:58,274 --> 00:04:01,388
+Back goes up one level. Home goes straight to the main card.
+
+46
+00:04:01,838 --> 00:04:05,900
+To set one up, choose Open a sub-card as the item's click action.
+
+47
+00:04:07,200 --> 00:04:11,650
+A battery can open a ready-made details card, showing every battery in the pack.
+
+48
+00:04:12,100 --> 00:04:16,141
+A battery that is low, behind the others, or running warmer is marked.
+
+49
+00:04:17,433 --> 00:04:21,936
+Draw walls on any card by clicking from corner to corner, and add room names.
+
+50
+00:04:22,386 --> 00:04:26,603
+Choose flat walls like a blueprint, or raised walls that match the artwork.
+
+51
+00:04:27,900 --> 00:04:34,076
+Choose how cards open and close: slide, flip, portal, power surge, and many more.
+
+52
+00:04:34,526 --> 00:04:40,238
+Set the speed and a separate effect for going back, for every card, one sub-card, or one item.
+
+53
+00:04:41,533 --> 00:04:46,455
+To update, replace the file, then change the number at the end of the resource address.
+
+54
+00:04:46,905 --> 00:04:51,565
+If the card is not found, check the file name and address, then refresh your browser.
+
+55
+00:04:52,867 --> 00:04:58,687
+Start with four items, and grow from there. The readme file explains every setting. Enjoy your card.
